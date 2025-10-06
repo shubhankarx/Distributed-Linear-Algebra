@@ -1,0 +1,22 @@
+======================================================================
+BENCHMARK ANALYSIS SUMMARY
+======================================================================
+
+SOLVER COMPARISON:
+  Fastest solver: Ghysels_Vanroose_Pipelined
+  Best time: 0.0012 s
+  Slowest solver: Standard_CG
+  Worst time: 0.0876 s
+  Speedup ratio: 74.71x
+
+WEAK SCALING:
+  Processes tested: 1 to 8
+  Efficiency at 8 procs: 6.6%
+  Time increase: 15.05x
+
+STRONG SCALING:
+  Processes tested: 1 to 8
+  Maximum speedup: 8.68x on 4 procs
+  Efficiency at 8 procs: 30.8%
+
+======================================================================

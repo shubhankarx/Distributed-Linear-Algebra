@@ -1,0 +1,127 @@
+===============================================================================
+TP_Project_1: Compilation and Usage Guide
+===============================================================================
+
+PREREQUISITES
+-------------
+You'll need:
+- MPI (OpenMPI or MPICH)
+- C++ compiler (g++ or clang++)
+- Eigen library (header-only)
+
+Install on macOS:
+    brew install open-mpi eigen
+
+Install on Linux:
+    sudo apt install mpich libeigen3-dev
+
+On CEMEF cluster:
+    module load openmpi eigen
+
+
+COMPILATION
+-----------
+The simple way:
+    mpic++ -std=c++11 -O3 -o TP_Project_1 TP_Project_1.cpp
+
+If Eigen isn't found automatically:
+    mpic++ -std=c++11 -O3 -I/usr/local/include/eigen3 -o TP_Project_1 TP_Project_1.cpp
+
+For debugging (slower but shows warnings):
+    mpic++ -std=c++11 -O2 -g -Wall -o TP_Project_1 TP_Project_1.cpp
+
+
+QUICK START
+-----------
+See all options:
+    ./TP_Project_1 -help
+
+Test with 4 processes:
+    mpirun -np 4 ./TP_Project_1 -solver 0 -sz 100
+
+
+SOLVER OPTIONS
+--------------
+Diagonal matrix solvers (use -block 0 or omit):
+    -solver 0    Standard CG
+    -solver 1    Improved CG
+    -solver 2    Chronopoulos-Gear CG (communication-avoiding)
+
+Block diagonal solvers (need -block 1):
+    -solver 3    Preconditioned Chronopoulos-Gear
+    -solver 4    Ghysels-Vanroose Pipelined CG
+
+
+EXAMPLES
+--------
+Compare basic solvers on diagonal matrix:
+    mpirun -np 4 ./TP_Project_1 -solver 0 -sz 100
+    mpirun -np 4 ./TP_Project_1 -solver 2 -sz 100
+
+Test block diagonal with preconditioning:
+    mpirun -np 4 ./TP_Project_1 -block 1 -n 20 -bsize 5 -solver 3
+
+Run pipelined solver:
+    mpirun -np 4 ./TP_Project_1 -block 1 -n 30 -bsize 3 -solver 4
+
+Weak scaling test (same work per processor):
+    mpirun -np 1 ./TP_Project_1 -block 1 -n 20 -bsize 5 -solver 3 -r 3
+    mpirun -np 2 ./TP_Project_1 -block 1 -n 28 -bsize 5 -solver 3 -r 3
+    mpirun -np 4 ./TP_Project_1 -block 1 -n 40 -bsize 5 -solver 3 -r 3
+    mpirun -np 8 ./TP_Project_1 -block 1 -n 57 -bsize 5 -solver 3 -r 3
+
+
+PARAMETERS
+----------
+-sz N          Local problem size (for diagonal matrices)
+-n N           Grid size N×N (for 2D Laplacian block diagonal)
+-bsize N       Block size (typically 3-10)
+-maxiter N     Max iterations (default 1000)
+-rtol TOL      Stopping tolerance (default 1e-6)
+-r N           Repeat N times for timing
+-g             Print debug info
+
+
+TROUBLESHOOTING
+---------------
+Can't find Eigen?
+    Locate it: find /usr -name "Eigen" 2>/dev/null
+    Then add: -I/path/to/eigen
+
+mpic++ not found?
+    Install MPI or run: module load openmpi
+
+MPI crashes on macOS?
+    Try: export OMPI_MCA_btl=^openib
+    Or: mpirun --mca btl ^openib -np 4 ./TP_Project_1 ...
+
+Assertion error about block_size?
+    Make sure total DOFs is divisible by block size.
+    Adjust -n or -bsize accordingly.
+
+
+WHAT TO EXPECT
+--------------
+You should see convergence info like:
+
+    Preconditioned Chronopoulos-Gear CG (1 Allreduce/iter)
+    Initial residual: 6.324555e+00
+    Iter      Absolute Residual    Relative Residual
+       1/100  4.123e+00  6.520e-01
+       2/100  2.346e+00  3.710e-01
+      ...
+      25/100  9.877e-07  1.561e-07
+    CONVERGED
+
+    Elapsed time: 0.234567 seconds
+    True residual: 9.876543e-07
+
+
+For your report, you'll want to:
+1. Compare iteration counts across solvers
+2. Time each solver for different processor counts
+3. Plot weak scaling results
+4. Analyze communication patterns
+
+
+Good luck!

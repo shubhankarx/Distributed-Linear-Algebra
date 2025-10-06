@@ -1,0 +1,5 @@
+solver_id,solver_name,np,grid_n,total_dofs,dofs_per_proc,iterations,time_seconds,speedup,efficiency
+3,Precond_Chronopoulos_Gear,1,100,10000,10000,1,0.030484,1.0,100.0
+3,Precond_Chronopoulos_Gear,2,100,10000,5000,1,0.004228,7.210,360.50
+3,Precond_Chronopoulos_Gear,4,100,10000,2500,1,0.003513,8.677,216.92
+3,Precond_Chronopoulos_Gear,8,100,10000,1250,1,0.012391,2.460,30.75

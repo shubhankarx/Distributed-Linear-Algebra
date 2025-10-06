@@ -1,0 +1,3 @@
+solver_id,solver_name,np,allreduces_per_iter,iterations,total_allreduces,time_seconds,avg_iter_time_ms
+3,Precond_Chronopoulos_Gear,4,1,1,1,0.001522,.507
+4,Pipelined_CG,4,0,1,0,0.000822,.274

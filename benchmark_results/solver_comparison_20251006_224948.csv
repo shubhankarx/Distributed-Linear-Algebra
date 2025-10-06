@@ -1,0 +1,6 @@
+solver_id,solver_name,np,grid_size,block_size,total_dofs,iterations,time_seconds,time_per_iter
+0,Standard_CG,4,diagonal,N/A,800,67,0.087638,.000436
+1,Improved_CG,4,diagonal,N/A,800,67,0.065951,.000328
+2,Chronopoulos_Gear,4,diagonal,N/A,800,67,0.071284,.000354
+3,Precond_Chronopoulos_Gear,4,50,5,2500,1,0.001873,.000624
+4,Ghysels_Vanroose_Pipelined,4,50,5,2500,1,0.001173,.000391
